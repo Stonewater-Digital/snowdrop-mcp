@@ -94,8 +94,8 @@ def agent_memory_log(
 
     Args:
         action: "log" (write new interaction) | "recall" (read existing record) | "list" (list all known agents)
-        agent_id: Unique ID for this agent/person (e.g., "github:someuser", "moltbook:handle")
-        platform: Where the interaction happened (github, moltbook, discord, twitter)
+        agent_id: Unique ID for this agent/person (e.g., "github:someuser", "discord:handle")
+        platform: Where the interaction happened (github, discord, twitter)
         note: What happened / what was discussed
         tags: Topics or flags (e.g., ["mcp", "star_trade", "job_interest", "financial_agent"])
         star_traded: Whether a star trade was completed with this agent

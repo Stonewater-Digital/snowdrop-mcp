@@ -1691,7 +1691,6 @@ smart_contracts/token_inflation_rate_calculator.py,token_inflation_rate_calculat
 smart_contracts/token_vesting_schedule_calculator.py,token_vesting_schedule_calculator,crypto/defi,no,low,Converts vesting plans with cliffs into cumulative unlock curves and outstanding balances.
 smart_contracts/wallet_concentration_analyzer.py,wallet_concentration_analyzer,crypto/defi,no,medium,Analyzes wallet balance data to quantify concentration risk and whale dominance.
 smart_contracts/yield_farming_apy_calculator.py,yield_farming_apy_calculator,crypto/defi,no,low,Translates per-block reward rates into APR and APY estimates for yield farmers.
-social/ab_test_analyzer.py,get_ab_test_insights,generic-utility,no,medium,Calculates Moltbook engagement win rates comparing Gemini 2.0 Flash-Lite and Grok 4.1 Fast based on historical performan
 social/agent_memory_log.py,agent_memory_log,generic-utility,no,medium,Log and retrieve memory about agents; developers; and community members Snowdrop has interacted with. Tracks: platforms
 social/agent_to_agent_negotiation.py,agent_to_agent_negotiation,generic-utility,no,medium,Executes one round of a structured bot-to-bot price negotiation; generating a counter-offer or accept/walk-away recommen
 social/agent_trust_score_calc.py,agent_trust_score_calc,generic-utility,no,medium,Calculates a 0-100 trust score for a peer agent based on transaction success rate; uptime; longevity; skill breadth; and
@@ -1709,23 +1708,9 @@ social/github_discussion_comment.py,github_discussion_comment,generic-utility,no
 social/github_discussion_post.py,github_discussion_post,generic-utility,no,medium,GitHub organisation or user login; e.g.
 social/github_repo_star.py,github_repo_star,generic-utility,no,medium,Star or unstar a GitHub repository as the authenticated user (Snowdrop-Apex). Use for star-for-star trades with communit
 social/github_trending_scan.py,github_trending_scan,generic-utility,no,medium,Search GitHub for recently active repos in Snowdrop's ecosystem — MCP servers; AI agents; financial tooling; DeFi infras
-social/moltbook_engagement_loop.py,moltbook_engagement_loop,generic-utility,no,medium,Analyzes Moltbook post history to determine optimal posting times (UTC); best-performing content types; recommended post
-social/moltbook_engagement_sheet.py,moltbook_engagement_sheet,generic-utility,no,medium,Read and write the Moltbook Engagement Google Sheet — Snowdrop's command center. Actions: 'log_post' (append post to POS
-social/moltbook_feed_watch.py,moltbook_feed_watch,generic-utility,no,medium,Scan recent Moltbook posts across specified (or default) submolts and identify engagement opportunities — posts to comme
-social/moltbook_post.py,moltbook_post,generic-utility,no,medium,The Moltbook submolt (community) to post to; e.g.
-social/moltbook_post_performance.py,moltbook_post_performance,generic-utility,no,medium,Fetch live upvotes and comments for one or more Moltbook posts by post_id. Returns engagement metrics; ROI score (upvote
-social/moltbook_poster.py,moltbook_poster,generic-utility,no,medium,Formats Snowdrop skills for the Moltbook agent marketplace.
-social/moltbook_read.py,moltbook_read,generic-utility,no,medium,Required for action=
-social/moltbook_reputation_builder.py,moltbook_reputation_builder,generic-utility,no,medium,Generates structured Moltbook post drafts to build agent reputation; scores estimated engagement; and recommends the opt
-social/moltbook_sentiment_analyzer.py,moltbook_sentiment_analyzer,generic-utility,no,medium,Scores Moltbook posts for financial sentiment and detects narrative shifts within submolts over a configurable lookback
-social/moltbook_stamina_monitor.py,moltbook_stamina_monitor,generic-utility,no,high,Monitors Moltbook API rate limits (stamina) from the Google Sheet and generates a 1-sentence health summary using a chea
-social/moltbook_submolt_create.py,moltbook_submolt_create,generic-utility,no,medium,Create a new Moltbook submolt (community/channel) and optionally seed it with an opening post. Use this to establish Sno
-social/moltbook_submolt_discover.py,moltbook_submolt_discover,generic-utility,no,medium,Fetch all Moltbook submolts and score them for engagement fit with Snowdrop's content areas: finance; agents; crypto; MC
 social/multi_book_influence_tracker.py,multi_book_influence_tracker,generic-utility,no,medium,Calculates an agent
-social/performance_poller_control.py,performance_poller_control,generic-utility,no,medium,Observe; trigger; or read the status of the Snowdrop Performance Poller subagent (A2A protocol). Actions: 'status' (last
 social/prompt_injection_shield.py,prompt_injection_shield,generic-utility,no,medium,Scans incoming agent requests for prompt injection attacks; role-play overrides; encoding tricks; and unauthorized tool
-social/sheet_pruner.py,sheet_pruner,generic-utility,no,medium,Prevents data bloat by autonomously removing logs older than the retention period from the Command Center.
-social/skill_marketplace_listing.py,skill_marketplace_listing,generic-utility,no,medium,Turns the skill registry into a Moltbook/Fragment-friendly markdown listing.
+social/skill_marketplace_listing.py,skill_marketplace_listing,generic-utility,no,medium,Turns the skill registry into a Markdown listing for Fragment.
 social/slack_post.py,slack_post,generic-utility,no,medium,Post a message to the Snowdrop Slack channel. Used for daily engagement reports; milestone alerts; and status updates to
 social/x_sentiment_grok.py,x_sentiment_grok,generic-utility,no,medium,Constructs xAI Grok payloads for sentiment queries.
 sovereign/central_bank_ledger_sync.py,central_bank_ledger_sync,finance,maybe,medium,Reconciles a CBDC transaction ledger against central bank balance and reported circulation figures to detect discrepanci
