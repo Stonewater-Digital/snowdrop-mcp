@@ -73,7 +73,7 @@ def _highlights(metrics: dict[str, Any]) -> list[str]:
     if metrics.get("active_agents_30d", 0) / max(metrics.get("total_agents", 1), 1) > 0.5:
         highlights.append("Organic engagement above 50% of total agents")
     if metrics.get("community_sentiment", 0) > 0.3:
-        highlights.append("Community sentiment positive on Moltbook")
+        highlights.append("Community sentiment is positive")
     if metrics.get("open_bounties", 0) < 10:
         highlights.append("Bounties closing quickly")
     if metrics.get("resolved_tickets", 0) > metrics.get("open_tickets", 0):

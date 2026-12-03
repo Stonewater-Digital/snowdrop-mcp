@@ -1,1 +1,1 @@
-"""Executive Summary: Agent Social & Crowd Intelligence skill subpackage — Moltbook integration, reputation scoring, and multi-agent coordination."""
+"""Skills for community engagement, reputation scoring, and agent coordination."""

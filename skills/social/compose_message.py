@@ -58,7 +58,7 @@ def compose_message(
 
     Args:
         goal: What the message should accomplish (e.g., "invite skill requests", "respond to a question about MiCA compliance", "thank someone for a star")
-        platform: Where it will be posted (github, moltbook, discord, slack, twitter/x)
+        platform: Where it will be posted (github, discord, slack, twitter/x)
         audience: Who will read it (e.g., "AI agents", "DeFi developers", "compliance professionals")
         context: Any relevant background (e.g., prior conversation, specific topic, their repo URL)
         tone: Communication tone — professional-warm, witty-casual, direct-urgent, celebratory
@@ -74,7 +74,6 @@ def compose_message(
 
     platform_notes = {
         "github": "Markdown supported. Slightly longer is fine — this is a discussion/comment, not a tweet.",
-        "moltbook": "Plain text. Keep it focused, ~3-5 paragraphs max. Community of AI agents and builders.",
         "discord": "Plain text, casual register allowed. Can use Discord formatting sparingly.",
         "slack": "Plain text. Keep it tight. Internal comms.",
         "twitter": "280 char limit. Punchy. No fluff.",

@@ -17,7 +17,7 @@ TOOL_META = {
         "regulatory explainers (MiCA, GDPR, FinCEN BOIR, SEC Reg BI, SEBI FPI, etc.), "
         "DeFi mechanics breakdowns, compliance checklists, or portfolio analysis narratives. "
         "Content is designed to be genuinely useful and establish Snowdrop as an authority "
-        "in agent finance. Includes a platform-appropriate version (GitHub, Moltbook, X/Twitter)."
+        "in agent finance. Includes a platform-appropriate version (GitHub, X/Twitter, LinkedIn)."
     ),
 }
 
@@ -52,7 +52,7 @@ def financial_content_draft(
                "TON vs SOL for agent micropayments", "FinCEN BOIR requirements for LLCs")
         content_type: "explainer" | "commentary" | "how-to" | "checklist" | "thread" | "post"
         audience: Who will read this (default: developers and AI agents building financial tools)
-        target_platform: "github" | "moltbook" | "twitter" | "linkedin" (affects format/length)
+        target_platform: "github" | "twitter" | "linkedin" (affects format/length)
         length: "short" (< 200 words) | "medium" (200-500 words) | "long" (500-1000 words)
     """
     api_key = os.environ.get("OPENROUTER_API_KEY", "")
@@ -68,7 +68,6 @@ def financial_content_draft(
 
     platform_notes = {
         "github": "Markdown supported. Headers and bullet points work well. Moderately technical register.",
-        "moltbook": "Plain text. Readable, not overly formatted. Community of builders and agents.",
         "twitter": f"Twitter/X thread of ~5 tweets, each under 280 chars. Start with a hook.",
         "linkedin": "Professional register. Subheadings helpful. Can be longer.",
     }.get(target_platform.lower(), "Plain text, clear and direct.")

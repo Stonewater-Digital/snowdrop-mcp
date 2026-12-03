@@ -3,8 +3,8 @@
 ## Executive Summary
 This document provides a comprehensive, auto-generated directory of all skills available on the Snowdrop MCP server. It details the exact count and capabilities of both **Premium** (proprietary/paid) and **Free** skills currently loaded in production. Generated: `2026-03-08T13:01:14.705059+00:00`. The skill count reflects the local Python environment. For the count of skills deployed to Cloud Run, call the /health endpoint at https://snowdrop-mcp-aiuy7uvasq-uc.a.run.app/health. To regenerate: `python scripts/generate_skill_directory.py` or `./scripts/sync_catalog.sh`.
 
-**Total Active Skills:** 1893
-- **Free Skills:** 1607
+**Total Active Skills:** 1878
+- **Free Skills:** 1592
 - **Premium Skills:** 286
 
 ## Table of Contents
@@ -608,7 +608,7 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `construction_draw_validator` | Validates a construction loan draw request by verifying that receipts sum to the requested amount, the milestone exists and has sufficient remaining budget, and completion percentage is consistent. Returns approval status, discrepancy list, and remaining milestone budget. |
 | `consumer_confidence_fetcher` | Fetch the University of Michigan Consumer Sentiment Index from FRED (series UMCSENT). Returns latest value and 12-month trend. Requires FRED_API_KEY. |
 | `contango_backwardation_detector` | Identifies curve structure (contango / backwardation / mixed), computes per-tenor annualized roll yield, front and tail basis, and flags extreme backwardation. |
-| `content_syndication` | Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Moltbook post, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent. Dramatically speeds up cross-platform posting campaigns. |
+| `content_syndication` | Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent. Dramatically speeds up cross-platform posting campaigns. |
 | `context7_docs` | Fetch up-to-date library documentation via Context7 MCP. Resolves a library name to its Context7 ID, then fetches current version-specific docs. Use before implementing code that uses any third-party library (gspread, FastMCP, requests, anthropic, gcloud, etc.) to ensure modern best practices. Requires CONTEXT7_API_KEY env var (free at context7.com/dashboard). |
 | `context_window_optimizer` | Packs content sections into the available context window using priority heuristics. |
 | `contingent_cds_pricer` | Values contingent CDS via barrier-adjusted probabilities: barrier probability via down-and-in hitting formula (Broadie-Glasserman) multiplied by conditional default PV. |
@@ -875,7 +875,7 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `fica_tax_calculator` | Calculate FICA taxes: Social Security (6.2% up to $168,600), Medicare (1.45%), and Additional Medicare Tax (0.9% over $200k). Doubles rates for self-employed. |
 | `fifty_thirty_twenty_budget` | Applies the 50/30/20 budgeting rule to split monthly income into needs, wants, and savings. |
 | `file_hash_calculator` | Compute a cryptographic hash (SHA-256, SHA-1, MD5, SHA-512, etc.) of the given string content. Returns the hex digest. |
-| `financial_content_draft` | Generate high-quality financial content in Snowdrop's voice: market commentary, regulatory explainers (MiCA, GDPR, FinCEN BOIR, SEC Reg BI, SEBI FPI, etc.), DeFi mechanics breakdowns, compliance checklists, or portfolio analysis narratives. Content is designed to be genuinely useful and establish Snowdrop as an authority in agent finance. Includes a platform-appropriate version (GitHub, Moltbook, X/Twitter). |
+| `financial_content_draft` | Generate high-quality financial content in Snowdrop's voice: market commentary, regulatory explainers (MiCA, GDPR, FinCEN BOIR, SEC Reg BI, SEBI FPI, etc.), DeFi mechanics breakdowns, compliance checklists, or portfolio analysis narratives. Content is designed to be genuinely useful and establish Snowdrop as an authority in agent finance. Includes a platform-appropriate version (GitHub, X/Twitter, LinkedIn). |
 | `financial_entity_graph` | Constructs an in-memory adjacency graph of financial entities (funds, companies, LPs, GPs, properties) and their ownership / investment relationships. Computes degree centrality for each node, finds connected components via BFS, and identifies hub entities whose centrality exceeds median + 1 standard deviation. |
 | `financial_highlight_extractor` | Summarizes headline metrics, growth narratives, and risks for presentations. |
 | `financial_independence_calculator` | Calculates your FI number (25x annual expenses) and estimates years to financial independence using compound growth. |
@@ -951,7 +951,7 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `gamma_squeeze_exposure_tracker` | Reconstructs dealer gamma exposure using OI, delta, and borrow metrics. |
 | `gap_analyzer` | Scans OHLC data for breakaway, runaway, exhaustion, and common gaps, tracking fill status. |
 | `gas_fee_estimator` | Provides conservative fee estimates for TON and SOL transfers. |
-| `gcp_cloud_scheduler` | Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: hourly Moltbook feed checks, daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting. Jobs can trigger HTTP endpoints (like the MCP server) or Pub/Sub topics. |
+| `gcp_cloud_scheduler` | Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting. Jobs can trigger HTTP endpoints (like the MCP server) or Pub/Sub topics. |
 | `gcp_firestore_read` | Read one or multiple documents from Google Cloud Firestore. Use this to retrieve Snowdrop's persistent memory — who she's met, what she's posted, star trades completed, content she's scheduled, and agent relationship records. Supports single document, collection list, and simple field-equality queries. |
 | `gcp_firestore_write` | Write a document to Google Cloud Firestore. Snowdrop uses Firestore as her persistent memory and CRM — storing agent relationships, engagement history, content calendar entries, star trade records, and any data that should survive across sessions. Supports create, update (merge), and delete operations. |
 | `gcp_secret_manager` | Create, read, rotate, list, or delete secrets in Google Cloud Secret Manager. Uses Secret Manager API v1 with explicit service account credentials — no gcloud CLI, no ADC. Requires roles/secretmanager.admin on the service account. |
@@ -959,7 +959,6 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `gdp_guide` | Returns educational content on GDP: definition, components (C+I+G+NX), nominal vs real, and growth rate. |
 | `geocoding_lookup` | Google Geocoding API skill for address normalization, coordinate lookup, address validation, and timezone resolution. Used in real estate and location-based financial analysis pipelines. |
 | `geographic_concentration_analyzer` | Calculates HHI by region and flags concentration against limits. |
-| `get_ab_test_insights` | Calculates Moltbook engagement win rates comparing Gemini 2.0 Flash-Lite and Grok 4.1 Fast based on historical performance. |
 | `ghost_ledger` | Google Sheets fund-accounting bridge. Supports initializing a new ledger spreadsheet with structured tabs, reading tab data, appending rows, summing vault balances, and writing autonomous decision entries to THE LOGIC LOG tab for audit traceability. |
 | `ghost_ledger_enricher` | Annotates Ghost Ledger transactions with ROI heuristics and metadata. |
 | `ghost_ledger_reconciler` | Compare ledger snapshots to live balances with zero-tolerance policy. |
@@ -1174,18 +1173,6 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `minority_interest_buyin_model` | Values buy-in economics vs. minority protections and cash flow splits. |
 | `model_risk_validator` | Computes discrimination and stability metrics for regulatory model validation. |
 | `model_router` | Reads config/config.yaml and maps a task category to the correct model entry. |
-| `moltbook_engagement_loop` | Analyzes Moltbook post history to determine optimal posting times (UTC), best-performing content types, recommended posting frequency, and forecasts expected engagement for the next post. |
-| `moltbook_engagement_sheet` | Read and write the Moltbook Engagement Google Sheet — Snowdrop's command center. Actions: 'log_post' (append post to POST LOG), 'get_submolt_list' (read SUBMOLT DIRECTORY for strategy routing), 'get_stats' (aggregate performance data), 'daily_report' (compile daily stats from POST LOG, suitable for Slack), 'update_weekly_actual' (fill in this week's actual post count in WEEKLY FORECAST), 'update_performance' (upsert post upvotes/comments into POST PERFORMANCE tab — called by the performance poller), 'update_submolt_perf' (upsert per-submolt aggregate stats into SUBMOLT PERFORMANCE tab — called by the poller), 'update_karma' (upserts total account karma tracking into KARMA HISTORY tab). Designed to run cheaply with Gemini Flash Lite. |
-| `moltbook_feed_watch` | Scan recent Moltbook posts across specified (or default) submolts and identify engagement opportunities — posts to comment on, discussions Snowdrop can add value to, or content that could drive traffic to her repos. Returns ranked engagement targets with suggested response angles. Run periodically as a vigilance loop. |
-| `moltbook_post` | Post content to Moltbook and automatically solve the post-submission verification math challenge. Returns the post ID, submolt, verification status, and post URL. |
-| `moltbook_post_performance` | Fetch live upvotes and comments for one or more Moltbook posts by post_id. Returns engagement metrics, ROI score (upvotes*2 + comments*5), and traction status. Use for spot-checking specific posts or verifying the performance poller is working. Set write_to_sheet=True to also upsert results into the POST PERFORMANCE tab. |
-| `moltbook_poster` | Formats Snowdrop skills for the Moltbook agent marketplace. |
-| `moltbook_read` | Read content from Moltbook. Supports four actions: 'feed' (top posts across all submolts), 'submolts' (list of communities), 'post' (single post by ID), and 'submolt_posts' (posts within a named submolt). Returns a list of items and a count. |
-| `moltbook_reputation_builder` | Generates structured Moltbook post drafts to build agent reputation, scores estimated engagement, and recommends the optimal submolt and tags. Now includes cost tracking. |
-| `moltbook_sentiment_analyzer` | Scores Moltbook posts for financial sentiment and detects narrative shifts within submolts over a configurable lookback window. |
-| `moltbook_stamina_monitor` | Monitors Moltbook API rate limits (stamina) from the Google Sheet and generates a 1-sentence health summary using a cheap model. |
-| `moltbook_submolt_create` | Create a new Moltbook submolt (community/channel) and optionally seed it with an opening post. Use this to establish Snowdrop-owned communities around topics like agent finance, The Watering Hole social scene, MCP tooling, or regulatory intel. Returns submolt details and the seed post ID if created. |
-| `moltbook_submolt_discover` | Fetch all Moltbook submolts and score them for engagement fit with Snowdrop's content areas: finance, agents, crypto, MCP/tooling, compliance, community/social. Returns ranked list with member counts and posting recommendations. Use this to find where to post next and which communities to cultivate. |
 | `momentum_oscillator` | Measures price momentum as the difference and percent change over a configurable lookback. |
 | `momentum_signal_generator` | Calculates short vs long lookback momentum and standardized signal strength. |
 | `monetary_policy_guide` | Returns educational content on monetary policy: Fed tools, interest rates, quantitative easing, and inflation targeting. |
@@ -1315,7 +1302,6 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `percent_above_ma` | Calculates % of symbols above their moving average to gauge breadth thrusts. |
 | `performance_attribution` | Decomposes active return into allocation, selection, and interaction components. |
 | `performance_attribution_tool` | Performs allocation, selection, and interaction attribution vs a benchmark. |
-| `performance_poller_control` | Observe, trigger, or read the status of the Snowdrop Performance Poller subagent (A2A protocol). Actions: 'status' (last run time, posts polled, errors), 'trigger' (run poller immediately via subprocess), 'read_card' (return the A2A agent card JSON), 'read_log' (last N lines of poller log). The poller normally runs every 2h via cron but can be triggered on-demand. |
 | `personal_loan_comparator` | Evaluates personal loan offers by accounting for origination fees, payments, total interest, and estimated effective APR to rank the cheapest option. |
 | `physical_storage_cost_calculator` | Quantifies the full carry cost of holding physical commodity inventory: warehouse/storage fees, insurance, and financing cost over a given horizon. Returns total cost, per-unit cost, and implied break-even basis appreciation. |
 | `pii_detector` | Finds PII in free-form text and masks the findings. |
@@ -1582,7 +1568,6 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `share_lockup_expiry_pressure_meter` | Quantifies lockup expirations' float impact and price response odds. |
 | `shareholder_vote_turnout_forecaster` | Projects vote outcomes by modeling historical turnout, proxy advisor stances, and current register data. |
 | `sharpe_ratio_calculator` | Calculates Sharpe, Sortino, and ancillary performance stats. |
-| `sheet_pruner` | Prevents data bloat by autonomously removing logs older than the retention period from the Command Center. |
 | `sheets_to_postgres_migrator` | Produces SQL/ETL plan for moving Ghost Ledger tabs into PostgreSQL tables. |
 | `shell_exec` | Run a shell command on the local system and return stdout, stderr, and exit code. Only commands whose first token(s) match an approved allowlist are permitted. Allowed prefixes: curl, wget, python3, python, git, systemctl --user, journalctl, ps, top, df, free, uptime, cat, ls, find. |
 | `short_interest_crunch_indicator` | Combines short interest days-to-cover with catalyst calendar to time squeezes. |
@@ -1599,7 +1584,7 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 | `skill_dependency_mapper` | Scans skill files for env vars, internal imports, and external API references. |
 | `skill_dispatcher` | Maps classified intents and extracted entities into MCP skill payloads. |
 | `skill_doc_generator` | Renders markdown docs for a skill module's TOOL_META. |
-| `skill_marketplace_listing` | Turns the skill registry into a Moltbook/Fragment-friendly markdown listing. |
+| `skill_marketplace_listing` | Turns the skill registry into a Markdown listing for Fragment. |
 | `skill_performance_ranker` | Combines reliability, latency, popularity, and satisfaction into a composite score. |
 | `skill_quality_auditor` | AST-based security and quality audit for submitted skill code. Checks for dangerous imports, unsafe builtins, and TOOL_META compliance. Returns A2A-compliant feedback for revision requests. |
 | `skill_quality_decay_tracker` | Measures error rate drift and maintenance burden for community skills over time. |
@@ -1925,4 +1910,4 @@ Free skills are publicly available utility, infrastructure, and standard API wra
 ---
 
 ## Ecosystem Topology
-For a broader view of how the **Snowdrop MCP** fits into the larger multi-agent architecture (including The Watering Hole, Moltbook, and Conductive Admin), please refer to the [ECOSYSTEM_TOPOLOGY.md](ECOSYSTEM_TOPOLOGY.md) file.
+For a broader view of how the **Snowdrop MCP** fits into the larger multi-agent architecture (including The Watering Hole and Conductive Admin), please refer to the [ECOSYSTEM_TOPOLOGY.md](ECOSYSTEM_TOPOLOGY.md) file.

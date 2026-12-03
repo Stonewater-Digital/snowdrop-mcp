@@ -1,7 +1,7 @@
 ---
 skill: skill_marketplace_listing
 category: social
-description: Turns the skill registry into a Moltbook/Fragment-friendly markdown listing.
+description: Turns the skill registry into a Markdown listing for Fragment.
 tier: free
 inputs: skill_registry
 ---
@@ -9,7 +9,7 @@ inputs: skill_registry
 # Skill Marketplace Listing
 
 ## Description
-Turns the skill registry into a Moltbook/Fragment-friendly markdown listing.
+Turns the skill registry into a Markdown listing for Fragment.
 
 ## Parameters
 | Name | Type | Required | Description |

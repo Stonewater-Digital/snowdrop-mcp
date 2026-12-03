@@ -6,7 +6,7 @@ from typing import Any
 
 TOOL_META: dict[str, Any] = {
     "name": "skill_marketplace_listing",
-    "description": "Turns the skill registry into a Moltbook/Fragment-friendly markdown listing.",
+    "description": "Turns the skill registry into a Markdown listing for Fragment.",
     "inputSchema": {
         "type": "object",
         "properties": {
@@ -35,7 +35,7 @@ def skill_marketplace_listing(skill_registry: dict[str, str], **_: Any) -> dict[
         skill_registry: Mapping of skill names to short descriptions.
 
     Returns:
-        Envelope containing markdown text for the Moltbook/Fragment listing.
+        Envelope containing markdown text for the Fragment listing.
     """
 
     try:

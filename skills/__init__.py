@@ -1,5 +1,5 @@
 """
-Executive Summary: Snowdrop skill package — central registry for all 105 MCP-compatible skills.
+Executive Summary: Snowdrop skill package — central registry for MCP-compatible skills.
 
 Table of Contents:
 - SKILL_REGISTRY: Master dict mapping skill names to module paths.
@@ -107,20 +107,14 @@ SKILL_REGISTRY: dict[str, str] = {
     "energy_to_currency_peg_logic": "skills.sovereign.energy_to_currency_peg_logic",
     "remittance_cost_optimizer": "skills.sovereign.remittance_cost_optimizer",
     "sovereign_wealth_alpha_source": "skills.sovereign.sovereign_wealth_alpha_source",
-    # Agent Social & Crowd Intel (13)
-    "moltbook_sentiment_analyzer": "skills.social.moltbook_sentiment_analyzer",
-    "moltbook_engagement_sheet": "skills.social.moltbook_engagement_sheet",
-    "moltbook_post_performance": "skills.social.moltbook_post_performance",
-    "performance_poller_control": "skills.social.performance_poller_control",
+    # Agent Social & Crowd Intel
     "agent_trust_score_calc": "skills.social.agent_trust_score_calc",
     "collaborative_liquidity_hunt": "skills.social.collaborative_liquidity_hunt",
-    "moltbook_reputation_builder": "skills.social.moltbook_reputation_builder",
     "agent_to_agent_negotiation": "skills.social.agent_to_agent_negotiation",
     "crowd_sourced_risk_audit": "skills.social.crowd_sourced_risk_audit",
     "multi_book_influence_tracker": "skills.social.multi_book_influence_tracker",
     "agentic_syndication_logic": "skills.social.agentic_syndication_logic",
     "prompt_injection_shield": "skills.social.prompt_injection_shield",
-    "moltbook_engagement_loop": "skills.social.moltbook_engagement_loop",
     # Analytics & Performance (1) — premium
     "irr_bridge_reporter": "skills.premium.investor_relations.irr_bridge_reporter",
     # Reporting & Communications (1) — premium

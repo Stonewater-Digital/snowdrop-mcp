@@ -1,7 +1,7 @@
 ---
 skill: gcp_cloud_scheduler
 category: gcp
-description: Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: hourly Moltbook feed checks, daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting.
+description: Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting.
 tier: free
 inputs: action
 ---
@@ -9,7 +9,7 @@ inputs: action
 # Gcp Cloud Scheduler
 
 ## Description
-Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: hourly Moltbook feed checks, daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting. Jobs can trigger HTTP endpoints (like the MCP server) or Pub/Sub topics.
+Create, list, or delete Google Cloud Scheduler cron jobs. Use this to schedule Snowdrop's autonomous recurring tasks: daily GitHub activity scans, weekly ecosystem radar sweeps, or timed content posting. Jobs can trigger HTTP endpoints (like the MCP server) or Pub/Sub topics.
 
 ## Parameters
 | Name | Type | Required | Description |
