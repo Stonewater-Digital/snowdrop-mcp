@@ -44,7 +44,6 @@ TOOL_META = {
 
 # Platform reach weights (higher = more weight toward overall score)
 PLATFORM_REACH: dict[str, float] = {
-    "moltbook": 1.0,
     "x": 0.85,
     "twitter": 0.85,
     "linkedin": 0.75,

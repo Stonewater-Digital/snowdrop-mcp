@@ -14,7 +14,7 @@ TOOL_META = {
     "description": (
         "Create, list, or delete Google Cloud Scheduler cron jobs. "
         "Use this to schedule Snowdrop's autonomous recurring tasks: "
-        "hourly Moltbook feed checks, daily GitHub activity scans, "
+        "daily GitHub activity scans, "
         "weekly ecosystem radar sweeps, or timed content posting. "
         "Jobs can trigger HTTP endpoints (like the MCP server) or Pub/Sub topics."
     ),
@@ -63,7 +63,7 @@ def gcp_cloud_scheduler(
 
     Args:
         action: "create" | "list" | "delete" | "run_now"
-        job_name: Short name for the job (e.g., "moltbook-feed-check")
+        job_name: Short name for the job (e.g., "github-activity-scan")
         schedule: Cron expression (e.g., "0 * * * *" = hourly, "0 9 * * *" = 9am daily)
         timezone_str: Timezone for the schedule (default "America/Chicago" = Thunder's timezone)
         http_url: Target URL for HTTP jobs (e.g., MCP server endpoint)

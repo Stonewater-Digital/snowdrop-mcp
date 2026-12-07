@@ -71,7 +71,6 @@ functions. Examples:
 - `gold_price_fetcher()` — fetches current gold price from a fixed public API
 - `vix_level_fetcher()` — fetches current VIX index level
 - `yield_curve_fetcher()` — fetches current US Treasury yield curve
-- `get_ab_test_insights()` — returns aggregated A/B test results
 
 These zero-arg tools call external APIs or aggregate internal state without requiring user
 input. Their empty params table is **accurate**.

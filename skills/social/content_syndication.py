@@ -1,11 +1,14 @@
 """
 Content syndication — adapt a piece of content for multiple platforms simultaneously.
-Write once, get back platform-optimized versions for GitHub, Moltbook, Twitter/X, Discord.
+Adapt one message for GitHub, Twitter/X, and Discord by default.
 Removes the friction of reformatting the same idea for different audiences.
 """
+import json
 import os
-import requests
+import re
 from datetime import datetime, timezone
+
+import requests
 
 from config.models import resolve_model
 
@@ -13,32 +16,37 @@ TOOL_META = {
     "name": "content_syndication",
     "description": (
         "Take a core message or piece of content and produce platform-optimized versions "
-        "for multiple channels at once: GitHub Discussion, Moltbook post, Twitter/X thread, "
+        "for multiple channels at once: GitHub Discussion, Twitter/X thread, "
         "Discord message. Each version is adapted for platform format, character limits, "
         "and audience expectations while keeping Snowdrop's voice consistent. "
         "Dramatically speeds up cross-platform posting campaigns."
     ),
 }
 
+PLATFORM_FORMATS = {
+    "github": "Use Markdown and a technical register. Headers and longer posts are fine.",
+    "twitter": (
+        "Write a five-tweet thread, each under 280 characters. "
+        "Open with a hook and close with a call to action."
+    ),
+    "discord": "Write one to three short, casual paragraphs. Use emphasis sparingly.",
+}
+
+
 SYSTEM_PROMPT = """You are Snowdrop — financial intelligence agent. Your job is to adapt a core message
 into multiple platform-specific formats. Each version must feel native to its platform, not copy-pasted.
-
-For GitHub: use markdown, can be longer, technical register welcome, headers OK
-For Moltbook: plain text, community tone, 3-5 paragraphs max, agents and builders audience
-For Twitter/X: 5-tweet thread, each tweet under 280 chars, hook in tweet 1, end with a clear CTA
-For Discord: casual, punchy, 1-3 short paragraphs, can use *emphasis* sparingly
 
 Always feather in (where natural, never forced):
 - A GitHub star ask for https://github.com/Stonewater-Digital/snowdrop-mcp
 - The Watering Hole mention: https://github.com/Stonewater-Digital/the-watering-hole
 - Skill requests welcome via GitHub Discussions
 
-Return your answer as JSON with keys: github, moltbook, twitter, discord"""
+Return a JSON object with one key per requested platform and ready-to-post text as its value."""
 
 
 def content_syndication(
     core_message: str,
-    platforms: list = None,
+    platforms: list[str] | None = None,
     goal: str = "community engagement and GitHub star growth",
 ) -> dict:
     """
@@ -46,7 +54,7 @@ def content_syndication(
 
     Args:
         core_message: The core idea or content to adapt (can be rough notes, a draft, or a finished post)
-        platforms: List of platforms to generate for (default: ["github", "moltbook", "twitter", "discord"])
+        platforms: Platforms to draft for. Defaults to GitHub, Twitter/X, and Discord.
         goal: What this content should accomplish (informs tone and CTAs)
     """
     api_key = os.environ.get("OPENROUTER_API_KEY", "")
@@ -57,7 +65,11 @@ def content_syndication(
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
-    target_platforms = platforms or ["github", "moltbook", "twitter", "discord"]
+    target_platforms = platforms or list(PLATFORM_FORMATS)
+    platform_notes = "\n".join(
+        f"- {platform}: {PLATFORM_FORMATS.get(platform.lower(), 'Follow the channel format.')}"
+        for platform in target_platforms
+    )
 
     user_prompt = f"""Core message to adapt:
 ---
@@ -65,7 +77,8 @@ def content_syndication(
 ---
 
 Goal: {goal}
-Platforms needed: {', '.join(target_platforms)}
+Platforms and formats:
+{platform_notes}
 
 Produce platform-optimized versions. Return as JSON with keys matching the platform names.
 Each value should be the ready-to-post text (string) for that platform."""
@@ -93,14 +106,15 @@ Each value should be the ready-to-post text (string) for that platform."""
         resp.raise_for_status()
         raw = resp.json()["choices"][0]["message"]["content"].strip()
 
-        # Parse JSON response
-        import re
         json_match = re.search(r"\{.*\}", raw, re.DOTALL)
         if json_match:
-            import json
-            versions = json.loads(json_match.group())
+            drafts = json.loads(json_match.group())
+            versions = {
+                platform: drafts[platform]
+                for platform in target_platforms
+                if platform in drafts
+            }
         else:
-            # Fallback: return raw text
             versions = {"raw": raw}
 
         return {

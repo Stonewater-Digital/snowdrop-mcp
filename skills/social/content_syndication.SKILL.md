@@ -1,7 +1,7 @@
 ---
 skill: content_syndication
 category: social
-description: Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Moltbook post, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent.
+description: Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent.
 tier: free
 inputs: core_message
 ---
@@ -9,7 +9,7 @@ inputs: core_message
 # Content Syndication
 
 ## Description
-Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Moltbook post, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent. Dramatically speeds up cross-platform posting campaigns.
+Take a core message or piece of content and produce platform-optimized versions for multiple channels at once: GitHub Discussion, Twitter/X thread, Discord message. Each version is adapted for platform format, character limits, and audience expectations while keeping Snowdrop's voice consistent. Dramatically speeds up cross-platform posting campaigns.
 
 ## Parameters
 | Name | Type | Required | Description |
